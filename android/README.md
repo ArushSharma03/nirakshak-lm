@@ -10,6 +10,17 @@ The history list and recently viewed reports can reopen from their last local co
 
 The app saves an unfinished scan on the phone. Use **Resume scan** after returning, or **Retry analysis** after a connection error. Successful submission deletes the phone's temporary photo copies. The backend still keeps the inspection and its evidence. If the server accepted a partial submission before you discarded a local scan, that inspection can appear in the web history.
 
+## Download from GitHub
+
+Sign in to GitHub and open **Actions → Android APK**. Open a successful run and download
+**nirikshak-android-debug** from **Artifacts**. Extract the ZIP and install `app-debug.apk`.
+Artifacts expire after 30 days.
+
+This is a debug-signed build for testing. When no API URL is configured, it uses
+`http://10.0.2.2:8000` for the standard Android emulator. After the workflow is on the default
+branch, use **Run workflow** and enter an API base URL for a phone build, or set the repository
+Actions variable `NIRIKSHAK_API_BASE` to use a shared endpoint on future runs.
+
 ## Run locally
 
 1. Start the [FastAPI backend](../README.md#backend-setup) from this checkout. Install the backend's OCR dependencies and model for declaration extraction.
